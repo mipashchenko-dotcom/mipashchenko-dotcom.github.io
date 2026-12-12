@@ -952,6 +952,7 @@ main > #discover { margin-bottom: clamp(128px, 20vh, 240px); }
   color: color-mix(in srgb, var(--ink) 18%, transparent);
 }
 #work .projects { z-index: 1; }
+#work .project-tile { isolation: isolate; background: var(--surface); }
 
 /* Join the taller cases area directly to About. */
 :is(main, .case-about-stage) > #work {
@@ -1401,9 +1402,9 @@ body {
 }
 /* Focus attention on the active desktop case. */
 @media (min-width: 1025px) and (hover: hover) {
-  #work .project { transition: opacity 220ms ease-out; }
+  #work .project { transition: filter 220ms ease-out; }
   #work .projects:has(.project:hover, .project:focus-within) .project:not(:hover):not(:focus-within) {
-    opacity: .4;
+    filter: brightness(.55);
   }
 }
 @media (prefers-reduced-motion: reduce) {
