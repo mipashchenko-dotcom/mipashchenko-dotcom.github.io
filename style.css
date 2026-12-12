@@ -1387,17 +1387,6 @@ body {
 }
 #work .project[hidden] { display: none !important; }
 
-/* Inverted homepage palette, with the original palette inside case dialogs. */
-:root {
-  color-scheme: dark;
-  --background: #000;
-  --ink: #fff;
-  --muted: #a6a6a6;
-  --line: #151515;
-  --surface: #121212;
-  --surface-hover: #1d1d1d;
-  --grid-dark: rgb(255 255 255 / 11%);
-}
 .project-dialog {
   color-scheme: light;
   --background: #fff;
@@ -1406,29 +1395,6 @@ body {
   --line: #eaeaea;
   --surface: #ededed;
   --surface-hover: #e2e2e2;
-}
-@media (min-width: 1025px) and (hover: hover) {
-  :root:has(.contact-item:last-child .contact-option:is(:hover, :focus-visible)) {
-    --contact-hover-color: #fff;
-    --ink: #000;
-    --muted: #000;
-  }
-}@media (min-width: 1025px) and (hover: hover) {
-  body:has(.contact-option:hover) .circle-cursor { background: #fff; border-color: #fff; }
-}
-/* Softer white throughout the homepage. */
-:root { --ink: #f2f0e9; }
-#work.has-blue-background { --ink: #f2f0e9; color: #f2f0e9; }
-
-@media (min-width: 1025px) and (hover: hover) {
-  :root:has(.contact-item:first-child .contact-option:is(:hover, :focus-visible)) {
-    --ink: #f2f0e9;
-    --muted: #f2f0e9;
-  }
-  :root:has(.contact-item:last-child .contact-option:is(:hover, :focus-visible)) {
-    --contact-hover-color: #f2f0e9;
-  }
-  body:has(.contact-option:hover) .circle-cursor { background: #f2f0e9; border-color: #f2f0e9; }
 }
 /* Focus attention on the active desktop case. */
 @media (min-width: 1025px) and (hover: hover) {
@@ -1573,7 +1539,7 @@ body {
     inset: auto;
     width: max-content;
     max-width: 100%;
-    color: #f2f0e9;
+    color: var(--ink);
   }
   #work-title .work-word-selected .work-word-slide { transform: none; }
 }
@@ -1988,9 +1954,9 @@ main > #contact {
   .device-tilt-toggle:not([hidden]) {
     display: block; position: fixed; right: var(--compact-gutter, 20px); bottom: 20px;
     z-index: 80; padding: 10px 14px; border: 1px solid currentColor; border-radius: 999px;
-    background: #000; color: #f2f0eb; font: inherit; font-size: 12px; line-height: 1.3;
+    background: var(--background); color: var(--ink); font: inherit; font-size: 12px; line-height: 1.3;
   }
-  .device-tilt-toggle:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+  .device-tilt-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
   body:has(#project-detail[open]) .device-tilt-toggle { display: none; }
 }
 /* Clip transformed intro content at the viewport without a horizontal scroll container. */
@@ -2002,7 +1968,7 @@ main > #contact {
   .device-tilt-toggle:not([hidden]) {
     display: block; position: fixed; right: var(--compact-gutter, 20px); bottom: 20px;
     z-index: 80; padding: 10px 14px; border: 1px solid currentColor; border-radius: 999px;
-    background: #000; color: #f2f0eb; font: inherit; font-size: 12px; line-height: 1.3;
+    background: var(--background); color: var(--ink); font: inherit; font-size: 12px; line-height: 1.3;
   }
   body:has(#project-detail[open]) .device-tilt-toggle { display: none; }
 }
