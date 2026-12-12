@@ -1,6 +1,6 @@
 :root { color-scheme: light; --background: #fff; --ink: #111; --muted: #595959; --line: #eaeaea; --surface: #ededed; --surface-hover: #e2e2e2; }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; background: var(--background); }
 body { margin: 0; background: var(--background); color: var(--ink); font-family: "Inter", Arial, Helvetica, sans-serif; line-height: 1.5; }
 a { color: inherit; text-underline-offset: 5px; }@media (min-width: 1025px) and (hover: hover) {
 a:hover { text-decoration-thickness: 2px; }}
@@ -1345,7 +1345,11 @@ body {
   background-size: var(--grid-size) var(--grid-size);
   background-attachment: fixed;
 }
-#work::after { z-index: 0; }
+/* Draw the light grid only on the expanding blue background, below cards and type. */
+#work::after {
+  z-index: -1;
+  clip-path: circle(var(--blue-radius, 0px) at var(--blue-origin-x, 50%) var(--blue-origin-y, 50%));
+}
 .case-about-stage > #about::after { z-index: -1; }
 /* Copy groups align directly to the page gutter. */
 #discover .hero-statement-content {
@@ -1371,15 +1375,14 @@ body {
   inset: 0;
   width: 100%;
   height: 100%;
-  z-index: 1;
+  z-index: -1;
   pointer-events: none;
   opacity: .22;
   mix-blend-mode: difference;
 }
 .interactive-grid[hidden] { display: none; }
 .has-interactive-grid body { background-image: none; }
-.has-interactive-grid #work::after,
-.has-interactive-grid .case-about-stage > #about::after { display: none; }
+/* Keep the panel grids above their backgrounds and behind all content. */
 .free-work-playground { display: none; }
 
 @media (min-width: 1025px) and (hover: hover) {
