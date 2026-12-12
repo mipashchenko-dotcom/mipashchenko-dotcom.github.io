@@ -1322,8 +1322,8 @@ main > #contact {
 /* Continuous decorative background grid with light lines over colored panels. */
 :root {
   --grid-size: clamp(160px, 32vw, 288px);
-  --grid-dark: rgb(0 0 0 / 11%);
-  --grid-light: rgb(255 255 255 / 15%);
+  --grid-dark: rgb(0 0 0 / 20%);
+  --grid-light: rgb(255 255 255 / 24%);
 }
 body {
   background-image:
@@ -1373,7 +1373,7 @@ body {
   height: 100%;
   z-index: 1;
   pointer-events: none;
-  opacity: .12;
+  opacity: .22;
   mix-blend-mode: difference;
 }
 .interactive-grid[hidden] { display: none; }
