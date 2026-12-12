@@ -1334,7 +1334,6 @@ body {
   background-attachment: fixed;
 }
 .hero-stage::before { content: none; }
-#work::after,
 .case-about-stage > #about::after {
   content: '';
   position: absolute;
@@ -1345,11 +1344,6 @@ body {
     linear-gradient(90deg, var(--grid-light) 1px, transparent 1px);
   background-size: var(--grid-size) var(--grid-size);
   background-attachment: fixed;
-}
-/* Draw the light grid only on the expanding blue background, below cards and type. */
-#work::after {
-  z-index: -1;
-  clip-path: circle(var(--blue-radius, 0px) at var(--blue-origin-x, 50%) var(--blue-origin-y, 50%));
 }
 .case-about-stage > #about::after { z-index: -1; }
 /* Copy groups align directly to the page gutter. */
@@ -1383,7 +1377,7 @@ body {
 }
 .interactive-grid[hidden] { display: none; }
 .has-interactive-grid body { background-image: none; }
-/* Keep the panel grids above their backgrounds and behind all content. */
+/* Only About needs a separate grid above its background image. */
 .free-work-playground { display: none; }
 
 @media (min-width: 1025px) and (hover: hover) {
